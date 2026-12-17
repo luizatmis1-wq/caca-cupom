@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Caça Cupom</title>
+<style>
+  * { box-sizing: border-box; }
+  body { width: 340px; margin: 0; padding: 14px; font: 14px/1.4 system-ui, sans-serif; color: #1c2b26; background: #fff; }
+  label { display: block; font-size: 12px; color: #55645e; margin-bottom: 3px; }
+  input { width: 100%; padding: 8px; border: 1px solid #b9c5c0; border-radius: 6px; font: inherit; }
+  button { font: inherit; padding: 8px 12px; border: 1px solid #b9c5c0; border-radius: 6px; background: #fff; color: inherit; cursor: pointer; }
+  button:hover { background: #f0f5f3; }
+  button:disabled { opacity: .5; cursor: default; }
+  button.main { width: 100%; background: #0b6b4f; border-color: #0b6b4f; color: #fff; font-weight: 600; }
+  button.main:hover { background: #095a42; }
+  #msg { margin: 12px 0; }
+  ul { list-style: none; margin: 0 0 12px; padding: 0; max-height: 260px; overflow: auto; }
+  li { display: flex; align-items: center; gap: 6px; padding: 8px 0; border-bottom: 1px solid #e3e9e6; }
+  .info { flex: 1; min-width: 0; }
+  .code { font-weight: 600; overflow-wrap: anywhere; }
+  .status { font-size: 12px; color: #55645e; }
+  .ativo .status { color: #0b6b4f; font-weight: 600; }
+  .invalido .code { text-decoration: line-through; color: #77847f; }
+  li button { padding: 4px 8px; font-size: 12px; }
+  form { display: flex; gap: 6px; margin: 10px 0; }
+  #web { width: 100%; }
+</style>
+</head>
+<body>
+  <label for="store">Loja</label>
+  <input id="store" spellcheck="false" autocomplete="off">
+  <p id="msg" role="status">Procurando cupons…</p>
+  <ul id="list"></ul>
+  <button id="test" class="main" disabled>Testar quais estão ativos</button>
+  <form id="add">
+    <input id="code" aria-label="Código do cupom" placeholder="Adicionar um código" autocomplete="off">
+    <button>Adicionar</button>
+  </form>
+  <button id="web">Buscar mais cupons na web</button>
+  <script src="page.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

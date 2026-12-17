@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Caça Cupom",
+  "version": "0.1.0",
+  "description": "Encontra cupons da loja aberta e testa no carrinho quais estão ativos.",
+  "minimum_chrome_version": "102",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "icons": { "128": "icon.png" },
+  "action": { "default_popup": "popup.html", "default_title": "Caça Cupom", "default_icon": "icon.png" }
+}
