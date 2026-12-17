@@ -1,0 +1,47 @@
+name: Atualizar cupons
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 */3 * * *'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: cupons
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Buscar cupons na Lomadee
+        run: node sync.mjs
+        env:
+          LOMADEE_KEY: ${{ secrets.LOMADEE_KEY }}
+          LOMADEE_CANAL: ${{ vars.LOMADEE_CANAL }}
+      # O registro no repositório evita que o GitHub pause o agendamento por inatividade.
+      - name: Guardar a lista
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/cupons.json
+          git commit -m "Atualiza cupons" && git pull --rebase && git push || echo "Nada para guardar"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
